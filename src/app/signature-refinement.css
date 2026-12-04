@@ -1,0 +1,678 @@
+/* ==========================================
+   SK SHORT STAYS
+   SIGNATURE V7 — FINAL UI REFINEMENT
+========================================== */
+
+:root {
+  --signature-motion:
+    cubic-bezier(0.22, 1, 0.36, 1);
+  --signature-focus: #34483e;
+  --signature-section-gap:
+    clamp(48px, 7vw, 110px);
+}
+
+/* ==========================================
+   01 — GLOBAL ALIGNMENT
+========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  min-width: 0;
+}
+
+main,
+section {
+  min-width: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+.signature-hero-copy,
+.signature-hero-media,
+.premium-booking-form,
+.lifestyle-copy,
+.inner-page-container {
+  min-width: 0;
+}
+
+/* ==========================================
+   02 — CINEMATIC HERO ENTRANCE
+========================================== */
+
+@keyframes signature-content-enter {
+  from {
+    opacity: 0.85;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes signature-image-enter {
+  from {
+    transform: scale(1.035);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signature-hero .entrance {
+    animation-name: signature-content-enter;
+    animation-duration: 800ms;
+    animation-timing-function: var(--signature-motion);
+    animation-fill-mode: backwards;
+  }
+
+  .signature-hero .entrance-1 {
+    animation-delay: 30ms;
+    animation-duration: 650ms;
+  }
+
+  .signature-hero .entrance-2 {
+    animation-delay: 90ms;
+    animation-duration: 850ms;
+  }
+
+  .signature-hero .entrance-3 {
+    animation-delay: 150ms;
+    animation-duration: 750ms;
+  }
+
+  .signature-hero .entrance-4 {
+    animation-delay: 210ms;
+    animation-duration: 700ms;
+  }
+
+  .signature-hero-image {
+    animation:
+      signature-image-enter
+      1400ms
+      var(--signature-motion)
+      both;
+  }
+
+  .inner-page-hero .inner-page-container {
+    animation:
+      signature-content-enter
+      750ms
+      var(--signature-motion)
+      both;
+  }
+}
+
+/* ==========================================
+   03 — DESKTOP HERO BALANCE
+========================================== */
+
+@media (min-width: 981px) {
+  .signature-hero {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.1fr);
+
+    align-items: center;
+    gap: clamp(30px, 4vw, 70px);
+    padding-block: clamp(32px, 4vw, 65px);
+  }
+
+  .signature-title {
+    font-size: clamp(52px, 5vw, 86px);
+    line-height: 0.98;
+  }
+
+  .signature-description {
+    max-width: 510px;
+  }
+
+  .signature-image-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ==========================================
+   04 — PREMIUM HEADER
+========================================== */
+
+.header-inner {
+  min-width: 0;
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.official-brand {
+  flex-shrink: 0;
+}
+
+.official-brand-logo {
+  display: block;
+  object-fit: contain;
+}
+
+.desktop-nav {
+  min-width: 0;
+}
+
+.desktop-nav a {
+  white-space: nowrap;
+}
+
+.mobile-menu-toggle {
+  flex-shrink: 0;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.mobile-nav {
+  max-height: 75dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ==========================================
+   05 — GALLERY REFINEMENT
+========================================== */
+
+.signature-gallery-item {
+  min-width: 0;
+}
+
+.signature-gallery-caption {
+  align-items: baseline;
+  min-height: 36px;
+}
+
+.signature-gallery-caption strong {
+  line-height: 1.5;
+}
+
+.signature-gallery-image img {
+  transition:
+    transform 800ms
+    var(--signature-motion);
+}
+
+@media (hover: hover) {
+  .signature-gallery-item:hover img {
+    transform: scale(1.045);
+  }
+
+  .residence-space-card:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (hover: none) {
+  .signature-gallery-item:hover img,
+  .residence-space-card:hover img {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   06 — BOOKING EXPERIENCE
+========================================== */
+
+.premium-booking-form {
+  width: 100%;
+  min-width: 0;
+}
+
+.booking-field input,
+.booking-field textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.booking-submit {
+  min-height: 56px;
+}
+
+.booking-submit svg {
+  flex-shrink: 0;
+}
+
+.booking-estimate strong {
+  overflow-wrap: anywhere;
+}
+
+#booking-enquiry {
+  scroll-margin-top: 20px;
+}
+
+/* ==========================================
+   07 — ACCESSIBILITY
+========================================== */
+
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary
+):focus-visible {
+  outline: 2px solid var(--signature-focus);
+  outline-offset: 4px;
+}
+
+:where(
+  .destination-footer,
+  .inner-page-cta,
+  .signature-lightbox
+) :focus-visible {
+  outline-color: #e2d3ba;
+}
+
+/* ==========================================
+   08 — TABLET REFINEMENT
+========================================== */
+
+@media (min-width: 641px)
+  and (max-width: 980px) {
+
+  .signature-hero {
+    padding-block: 32px 45px;
+  }
+
+  .signature-title {
+    font-size: clamp(54px, 7.5vw, 76px);
+  }
+
+  .signature-hero-media {
+    width: 100%;
+  }
+
+  .signature-gallery {
+    padding-block: 65px;
+  }
+}
+
+/* ==========================================
+   09 — MOBILE SIGNATURE EXPERIENCE
+========================================== */
+
+@media (max-width: 640px) {
+
+  :root {
+    --page-gutter: 20px;
+  }
+
+  html {
+    scroll-padding-top: 85px;
+  }
+
+  /* COMPACT HEADER */
+
+  .header-inner {
+    gap: 12px;
+  }
+
+  .official-brand-logo,
+  .site-header.is-scrolled
+    .official-brand-logo {
+    height: 60px;
+    width: auto;
+    max-width: 150px;
+  }
+
+  /* COMPACT ANNOUNCEMENT */
+
+  :is(
+    .announcement-bar,
+    .announcement-strip
+  ) {
+    font-size: 9px;
+    line-height: 1.5;
+    padding-block: 8px;
+  }
+
+  /* MOBILE HERO */
+
+  .signature-hero {
+    width: var(--content-width);
+    padding-block: 22px 35px;
+    gap: 22px;
+  }
+
+  .signature-hero .hero-eyebrow {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  .signature-title {
+    font-size: clamp(40px, 10.5vw, 56px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    margin-block: 17px;
+  }
+
+  .signature-description {
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: none;
+    margin-block: 0;
+  }
+
+  .signature-actions {
+    margin-top: 18px;
+    gap: 12px;
+  }
+
+  .signature-actions .primary-button,
+  .signature-actions .secondary-button {
+    min-height: 48px;
+    font-size: 12px;
+  }
+
+  .signature-actions .primary-button {
+    padding: 12px 16px;
+  }
+
+  .signature-actions .secondary-button {
+    gap: 8px;
+  }
+
+  .signature-facilities {
+    margin-top: 18px;
+    padding-top: 15px;
+    gap: 10px 14px;
+  }
+
+  .signature-facilities span {
+    font-size: 10px;
+    gap: 6px;
+  }
+
+  .signature-facilities svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .signature-image-frame {
+    aspect-ratio: 4 / 3;
+  }
+
+  .signature-image-caption {
+    margin-top: 12px;
+  }
+
+  /* Pricing remains visible in sticky bar
+     and booking form on the homepage. */
+
+  .signature-rate-card {
+    display: none;
+  }
+
+  /* ========================================
+     COMPACT AMENITIES — 2 × 2 GRID
+  ======================================== */
+
+  .amenities-strip {
+    padding-block: 22px;
+  }
+
+  .amenities-strip:has(> .amenity),
+  .amenities-strip > :has(> .amenity) {
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .amenities-strip .amenity {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 12px;
+    border: 1px solid #e4ded3;
+    margin: 0;
+  }
+
+  .amenities-strip .amenity svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    color: #34483e;
+  }
+
+  .amenities-strip .amenity > div {
+    min-width: 0;
+  }
+
+  .amenities-strip .amenity strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .amenities-strip .amenity small,
+  .amenities-strip .amenity p {
+    font-size: 10px;
+    line-height: 1.5;
+  }
+
+  /* MOBILE SECTION SPACING */
+
+  .premium-booking,
+  .intro-section,
+  .reasons-section,
+  .faq-section {
+    padding-block: 45px;
+  }
+
+  .signature-gallery,
+  .lifestyle-section {
+    padding-block: 48px;
+  }
+
+  .editorial-heading,
+  .inner-section-heading,
+  .lifestyle-copy h2,
+  .premium-booking-intro h2 {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1.03;
+  }
+
+  .premium-booking {
+    gap: 26px;
+  }
+
+  .premium-booking-form {
+    padding: 20px;
+  }
+
+  .booking-fields {
+    gap: 18px;
+  }
+
+  .booking-field input,
+  .booking-field textarea {
+    font-size: 16px;
+  }
+
+  .signature-gallery-grid {
+    gap: 24px;
+  }
+
+  .inner-page-hero {
+    padding-block: 30px 40px;
+  }
+
+  .inner-page-title {
+    font-size: clamp(39px, 10vw, 58px);
+  }
+
+  /* MOBILE STICKY BOOKING */
+
+  .mobile-booking-bar {
+    padding: 12px 16px;
+    padding-bottom:
+      calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-booking-price {
+    min-width: 0;
+  }
+
+  .mobile-booking-price strong {
+    font-size: 16px;
+  }
+
+  .mobile-booking-bar > a {
+    flex-shrink: 0;
+    min-height: 46px;
+    padding: 12px 14px;
+  }
+}
+
+/* ==========================================
+   10 — EXTRA SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+  :root {
+    --page-gutter: 15px;
+  }
+
+  .signature-title {
+    font-size: 38px;
+  }
+
+  .signature-actions {
+    flex-wrap: wrap;
+  }
+
+  .signature-actions .primary-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .signature-facilities {
+    gap: 12px;
+  }
+
+  .amenities-strip .amenity {
+    padding: 14px 9px;
+    gap: 7px;
+  }
+
+  .amenities-strip .amenity strong {
+    font-size: 11px;
+  }
+
+  .premium-booking-form {
+    padding: 16px;
+  }
+
+  .mobile-booking-price strong {
+    font-size: 14px;
+  }
+
+  .mobile-booking-bar > a {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   11 — REDUCED MOTION SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .signature-hero .entrance,
+  .signature-hero-image,
+  .inner-page-hero .inner-page-container,
+  .lifestyle-image {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .signature-gallery-image img,
+  .residence-space-image img,
+  .official-brand-logo,
+  .booking-submit,
+  .inner-cta-button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+/* ==========================================
+   SK SHORT STAYS
+   FINAL ACCESSIBILITY CONTRAST REFINEMENT
+========================================== */
+
+:root {
+  --accessible-champagne: #6b5538;
+  --accessible-olive: #46554c;
+}
+
+/* Gallery photograph numbering */
+
+.signature-gallery .signature-gallery-caption > span {
+  color: var(--accessible-champagne);
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Gallery photograph titles */
+
+.signature-gallery .signature-gallery-caption strong {
+  color: #171c19;
+}
+
+/* Homepage footer navigation */
+
+.site-footer a,
+.site-footer a:visited {
+  color: var(--accessible-olive);
+  opacity: 1;
+}
+
+/* Footer link interaction */
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: #171c19;
+}
+
+/* Accessible keyboard focus */
+
+.site-footer a:focus-visible,
+.signature-gallery-item:focus-visible {
+  outline: 2px solid #34483e;
+  outline-offset: 4px;
+}
+
+/* ==========================================
+   END — ACCESSIBILITY REFINEMENT
+========================================== */

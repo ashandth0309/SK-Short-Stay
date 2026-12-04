@@ -1,0 +1,400 @@
+/* ==========================================
+   SK SHORT STAYS
+   SIGNATURE V8 — CINEMATIC EXPERIENCE
+========================================== */
+
+:root {
+  --cinema-ease:
+    cubic-bezier(0.16, 1, 0.3, 1);
+
+  --curtain-ease:
+    cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* ==========================================
+   01 — TYPOGRAPHY MASK REVEAL
+========================================== */
+
+.cinematic-title-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.09em;
+  margin-block: -0.09em;
+}
+
+.cinematic-title-line > span,
+.cinematic-title-line > em {
+  display: block;
+}
+
+@keyframes cinema-title-reveal {
+  from {
+    transform: translateY(105%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   02 — CINEMATIC IMAGE ENTRANCE
+========================================== */
+
+.cinematic-frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+@keyframes cinema-curtain {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(102%);
+  }
+}
+
+@keyframes cinema-image-settle {
+  from {
+    transform: scale(1.065);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ==========================================
+   03 — PAGE ENTRANCE
+========================================== */
+
+@keyframes cinema-page-enter {
+  from {
+    opacity: 0.85;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   04 — MOBILE MENU ENTRANCE
+========================================== */
+
+@keyframes cinema-menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinema-menu-item {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ==========================================
+   05 — GALLERY TRANSITIONS
+========================================== */
+
+@keyframes cinema-gallery-enter {
+  from {
+    opacity: 0.4;
+    transform: scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cinema-lightbox-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   06 — ENABLE CINEMATIC MOTION
+========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Line-by-line hero heading */
+
+  .cinematic-title-line > span,
+  .cinematic-title-line > em {
+    animation:
+      cinema-title-reveal
+      900ms
+      var(--cinema-ease)
+      backwards;
+  }
+
+  .cinematic-title-line:nth-child(2) > em {
+    animation-delay: 120ms;
+  }
+
+  /* Main hero photograph */
+
+  .cinematic-frame .signature-hero-image {
+    animation:
+      cinema-image-settle
+      1500ms
+      var(--cinema-ease)
+      both;
+  }
+
+  /* Decorative champagne curtain */
+
+  .cinematic-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 35%;
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+      135deg,
+      #b69b73,
+      #e0cfb5
+    );
+
+    animation:
+      cinema-curtain
+      1050ms
+      var(--curtain-ease)
+      both;
+  }
+
+  /* Inner page entrance */
+
+  .inner-page-hero .inner-page-container {
+    animation:
+      cinema-page-enter
+      750ms
+      var(--cinema-ease)
+      both;
+  }
+
+  /* Mobile navigation */
+
+  .mobile-nav {
+    animation:
+      cinema-menu-enter
+      400ms
+      var(--cinema-ease)
+      backwards;
+  }
+
+  .mobile-nav > a {
+    animation:
+      cinema-menu-item
+      450ms
+      var(--cinema-ease)
+      backwards;
+  }
+
+  .mobile-nav > a:nth-child(1) {
+    animation-delay: 40ms;
+  }
+
+  .mobile-nav > a:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .mobile-nav > a:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  .mobile-nav > a:nth-child(4) {
+    animation-delay: 160ms;
+  }
+
+  .mobile-nav > a:nth-child(5) {
+    animation-delay: 200ms;
+  }
+
+  .mobile-nav > a:nth-child(6) {
+    animation-delay: 240ms;
+  }
+
+  /* Gallery fullscreen entrance */
+
+  .signature-lightbox[open] {
+    animation:
+      cinema-lightbox-enter
+      300ms
+      var(--cinema-ease)
+      backwards;
+  }
+
+  .cinematic-lightbox-photo {
+    animation:
+      cinema-gallery-enter
+      450ms
+      var(--cinema-ease)
+      backwards;
+  }
+
+  /* Button micro-interactions */
+
+  .primary-button,
+  .secondary-button,
+  .header-booking,
+  .inner-cta-button,
+  .booking-submit {
+    transition:
+      background-color 300ms ease,
+      color 300ms ease,
+      transform 350ms var(--cinema-ease);
+  }
+
+  @media (hover: hover) {
+
+    .primary-button:hover,
+    .inner-cta-button:hover,
+    .header-booking:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .primary-button:active,
+  .inner-cta-button:active,
+  .booking-submit:active {
+    transform: scale(0.985);
+  }
+}
+
+/* ==========================================
+   07 — SCROLL-DRIVEN CINEMATIC PARALLAX
+========================================== */
+
+@keyframes cinema-scroll-parallax {
+  from {
+    transform:
+      scale(1.1)
+      translateY(-3%);
+  }
+
+  to {
+    transform:
+      scale(1.1)
+      translateY(3%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+
+  @media (min-width: 981px)
+    and (prefers-reduced-motion: no-preference) {
+
+    .lifestyle-image-frame,
+    .residence-space-image {
+      view-timeline-name: --cinema-photo;
+      view-timeline-axis: block;
+      overflow: hidden;
+    }
+
+    .lifestyle-image-frame > img,
+    .residence-space-image > img {
+      animation:
+        cinema-scroll-parallax
+        linear
+        both;
+
+      animation-timeline: --cinema-photo;
+
+      animation-range:
+        entry 0%
+        exit 100%;
+    }
+  }
+}
+
+/* ==========================================
+   08 — LIGHTWEIGHT MOBILE CINEMATICS
+========================================== */
+
+@media (max-width: 640px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .cinematic-title-line > span,
+  .cinematic-title-line > em {
+    animation-duration: 650ms;
+  }
+
+  .cinematic-title-line:nth-child(2) > em {
+    animation-delay: 80ms;
+  }
+
+  .cinematic-frame::after {
+    width: 24%;
+    animation-duration: 750ms;
+  }
+
+  .cinematic-frame .signature-hero-image {
+    animation-duration: 1000ms;
+  }
+}
+
+/* ==========================================
+   09 — REDUCED MOTION ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cinematic-title-line > span,
+  .cinematic-title-line > em,
+  .cinematic-frame .signature-hero-image,
+  .lifestyle-image-frame > img,
+  .residence-space-image > img,
+  .inner-page-hero .inner-page-container,
+  .mobile-nav,
+  .mobile-nav > a,
+  .signature-lightbox,
+  .cinematic-lightbox-photo {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cinematic-frame::after {
+    display: none !important;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .header-booking,
+  .inner-cta-button,
+  .booking-submit {
+    transition: none !important;
+    transform: none !important;
+  }
+}
