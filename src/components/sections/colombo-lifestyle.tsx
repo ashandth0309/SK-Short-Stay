@@ -116,7 +116,7 @@ export default function ColomboLifestyle() {
             </div>
 
             <Link
-  href="/contact#booking-enquiry"
+  href="/#booking-enquiry"
   className="lifestyle-link"
 >
   Plan your Colombo experience

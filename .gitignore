@@ -46,3 +46,6 @@ next-env.d.ts
 /playwright/.cache/
 # Allow the public environment template
 !.env.example
+
+# Lighthouse generated reports
+/lighthouse-*.html

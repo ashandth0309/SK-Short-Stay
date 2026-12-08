@@ -1,0 +1,948 @@
+/* ==========================================
+   SK SHORT STAYS
+   LUXURY EDITORIAL FINISH
+========================================== */
+
+:root {
+  --luxury-ivory: #fffdf8;
+  --luxury-cream: #f5efe5;
+  --luxury-champagne: #e7d8c2;
+  --luxury-gold: #b69b73;
+  --luxury-forest: #182b24;
+  --luxury-olive: #34483e;
+  --luxury-sage: #e2e9df;
+
+  --luxury-shadow:
+    0 24px 65px rgba(48, 39, 27, 0.08);
+
+  --luxury-border:
+    rgba(143, 117, 79, 0.24);
+}
+
+/* 01 — Atmospheric page background */
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 8% 3%,
+      rgba(211, 184, 142, 0.23),
+      transparent 34rem
+    ),
+    radial-gradient(
+      ellipse at 95% 14%,
+      rgba(188, 203, 185, 0.18),
+      transparent 30rem
+    ),
+    linear-gradient(
+      145deg,
+      #fffdf8 0%,
+      #f7f2e9 48%,
+      #faf8f4 100%
+    );
+}
+
+/* 02 — Premium navigation */
+
+.site-header {
+  background: linear-gradient(
+    105deg,
+    rgba(255, 253, 248, 0.97),
+    rgba(245, 237, 225, 0.96)
+  );
+
+  border-bottom-color: var(--luxury-border);
+}
+
+/* 03 — Hero experience */
+
+.signature-image-frame {
+  border-radius: 6px;
+  box-shadow:
+    0 30px 70px rgba(39, 32, 23, 0.14);
+}
+
+.signature-rate-card {
+  background: linear-gradient(
+    135deg,
+    #fffdf8,
+    #eee0cb
+  );
+
+  border: 1px solid var(--luxury-border);
+  border-radius: 4px;
+
+  box-shadow:
+    0 18px 50px rgba(39, 32, 23, 0.16);
+}
+
+/* 04 — Facilities */
+
+.amenities-strip {
+  background: linear-gradient(
+    110deg,
+    #f3e9d9,
+    #fffdf8 50%,
+    #e8ede4
+  );
+
+  border-color: var(--luxury-border);
+}
+
+/* 05 — Premium booking experience */
+
+.premium-booking-form {
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #faf6ef 65%,
+    #f0e7d9
+  );
+
+  border: 1px solid var(--luxury-border);
+  border-radius: 8px;
+  box-shadow: var(--luxury-shadow);
+}
+
+.booking-field input,
+.booking-field textarea {
+  background: rgba(255, 253, 248, 0.95);
+  border-radius: 4px;
+}
+
+.booking-field input:focus,
+.booking-field textarea:focus {
+  border-color: #806b49;
+  outline: 2px solid #806b49;
+  outline-offset: 2px;
+}
+
+.booking-estimate {
+  background: linear-gradient(
+    110deg,
+    #eee5d5,
+    #f8f4eb
+  );
+
+  padding-inline: 16px;
+  border: 1px solid var(--luxury-border);
+  border-radius: 4px;
+}
+
+/* 06 — Premium buttons */
+
+.primary-button,
+.booking-submit,
+.inner-cta-button {
+  background: linear-gradient(
+    120deg,
+    #182b24,
+    #34483e 65%,
+    #465b4d
+  );
+
+  color: #ffffff;
+  border-radius: 4px;
+
+  box-shadow:
+    0 8px 22px rgba(24, 43, 36, 0.12);
+}
+
+.primary-button:hover,
+.booking-submit:hover,
+.inner-cta-button:hover {
+  background: linear-gradient(
+    120deg,
+    #243c30,
+    #182b24
+  );
+}
+
+/* 07 — Editorial property gallery */
+
+.signature-gallery {
+  background:
+    radial-gradient(
+      ellipse at 95% 0%,
+      rgba(190, 162, 121, 0.22),
+      transparent 28rem
+    ),
+    linear-gradient(
+      135deg,
+      #f3eadc,
+      #faf7f0 55%,
+      #e9dfce
+    );
+}
+
+.signature-gallery-image {
+  border-radius: 5px;
+
+  box-shadow:
+    0 14px 35px rgba(49, 40, 29, 0.09);
+}
+
+.signature-gallery-caption > span {
+  color: #6b5538;
+  font-weight: 600;
+}
+
+.signature-gallery-caption strong {
+  color: #171c19;
+}
+
+.gallery-expand {
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #e7d8c2
+  );
+
+  color: #182b24;
+  border-radius: 4px;
+}
+
+/* 08 — Lifestyle and location */
+
+.lifestyle-section {
+  background:
+    radial-gradient(
+      ellipse at 10% 80%,
+      rgba(168, 190, 164, 0.24),
+      transparent 28rem
+    ),
+    linear-gradient(
+      120deg,
+      #e5ebe1,
+      #faf7ef 60%,
+      #f0e6d7
+    );
+}
+
+/* 09 — Premium feature cards */
+
+.reason-card,
+.residence-facility {
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #f4ebde
+  );
+
+  border: 1px solid var(--luxury-border);
+  border-radius: 5px;
+}
+
+.reason-card {
+  box-shadow:
+    0 12px 30px rgba(49, 40, 29, 0.045);
+}
+
+@media (hover: hover) {
+  .reason-card:hover {
+    box-shadow:
+      0 20px 40px rgba(49, 40, 29, 0.1);
+  }
+}
+
+/* 10 — FAQ experience */
+
+.faq-item {
+  background: linear-gradient(
+    110deg,
+    #fffdf8,
+    #f5ede1
+  );
+
+  border-color: var(--luxury-border);
+  border-radius: 4px;
+}
+
+.faq-item[open] {
+  background: linear-gradient(
+    110deg,
+    #f4eadb,
+    #fffdf8
+  );
+}
+
+/* 11 — Inner pages */
+
+.inner-page-hero {
+  background:
+    radial-gradient(
+      ellipse at 85% 10%,
+      rgba(192, 162, 116, 0.25),
+      transparent 30rem
+    ),
+    linear-gradient(
+      120deg,
+      #f7f0e5,
+      #fffdf8,
+      #eee1cf
+    );
+}
+
+.residence-main-image,
+.residence-space-image {
+  border-radius: 5px;
+  box-shadow: var(--luxury-shadow);
+}
+
+.residence-rate-panel {
+  background: linear-gradient(
+    125deg,
+    #eee0ca,
+    #fffaf0
+  );
+
+  border: 1px solid var(--luxury-border);
+  border-radius: 6px;
+}
+
+/* 12 — Cinematic final call to action */
+
+.booking-section {
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(182, 155, 115, 0.14),
+      transparent 25rem
+    ),
+    linear-gradient(
+      125deg,
+      #15241e,
+      #2e4438 55%,
+      #182b24
+    );
+
+  color: #fffdf8;
+}
+
+.booking-section h2 em {
+  color: #e7d8c2;
+}
+
+.booking-section p {
+  color: #e0e5dc;
+}
+
+/* 13 — Elegant footer */
+
+.site-footer {
+  background: linear-gradient(
+    120deg,
+    #e9ddca,
+    #f7f0e6 60%,
+    #e4e9e0
+  );
+
+  border-top: 1px solid var(--luxury-border);
+  color: #46554c;
+}
+
+.site-footer a,
+.site-footer a:visited {
+  color: #46554c;
+}
+
+.site-footer a:hover {
+  color: #171c19;
+}
+
+/* 14 — Accessibility */
+
+:focus-visible {
+  outline: 2px solid #806b49;
+  outline-offset: 4px;
+}
+
+.booking-section :focus-visible {
+  outline-color: #f5e7c9;
+}
+
+/* 15 — Mobile optimization */
+
+@media (max-width: 640px) {
+  .premium-booking-form {
+    box-shadow:
+      0 12px 32px rgba(48, 39, 27, 0.07);
+  }
+
+  .booking-estimate {
+    padding-inline: 12px;
+  }
+
+  .signature-image-frame,
+  .signature-gallery-image {
+    border-radius: 4px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .reason-card,
+  .primary-button,
+  .booking-submit,
+  .inner-cta-button {
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   V2 — BOUTIQUE HOSPITALITY EXPERIENCE
+========================================== */
+
+:root {
+  --v2-forest: #14271f;
+  --v2-gold: #e5cda4;
+  --v2-cream: #faf5ec;
+  --v2-dark: #101e18;
+}
+
+/* Section navigation */
+
+.v2-home section[id],
+.v2-footer[id],
+.v2-privacy[id] {
+  scroll-margin-top: 100px;
+}
+
+/* ==========================================
+   01 — IMMERSIVE HERO
+========================================== */
+
+.signature-hero.v2-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  min-height: clamp(590px, 83svh, 900px);
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--v2-forest);
+  color: #fffaf1;
+}
+
+.v2-hero-photo {
+  position: absolute;
+  inset: 0 0 0 22%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.v2-hero-photo img {
+  object-fit: cover;
+  object-position: center;
+  animation: none;
+}
+
+.v2-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    #14271f 0%,
+    rgba(20, 39, 31, 0.92) 12%,
+    rgba(20, 39, 31, 0.66) 37%,
+    rgba(20, 39, 31, 0.16) 75%,
+    rgba(20, 39, 31, 0.06) 100%
+  );
+}
+
+.v2-hero-content {
+  position: relative;
+  width: var(--content-width);
+  margin-inline: auto;
+  padding-block: 65px;
+}
+
+.v2-hero .signature-hero-copy {
+  width: min(650px, 58%);
+}
+
+.v2-hero .hero-eyebrow {
+  color: #e5cda4;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+}
+
+.v2-hero .signature-title {
+  color: #fffaf1;
+  font-size: clamp(58px, 6vw, 104px);
+  line-height: 1.04;
+  margin-block: 25px;
+  letter-spacing: -0.045em;
+}
+
+.v2-hero .signature-title em {
+  color: #e5cda4;
+}
+
+.v2-hero .signature-description {
+  color: #f0eee6;
+  font-size: 16px;
+  line-height: 1.85;
+  max-width: 490px;
+}
+
+.v2-gold-button {
+  background: linear-gradient(
+    120deg,
+    #f2e0bd,
+    #c9ad7d
+  );
+
+  color: #18271f;
+  border: 1px solid #e5cda4;
+  border-radius: 2px;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.v2-gold-button:hover {
+  background: #f4e4c7;
+  color: #14271f;
+}
+
+.v2-hero .v2-explore {
+  color: #fffaf1;
+}
+
+.v2-hero .signature-facilities {
+  border-top-color: #ffffff30;
+  color: #f7f2e8;
+  margin-top: 28px;
+  padding-top: 22px;
+}
+
+.v2-hero .signature-facilities svg {
+  color: #e5cda4;
+}
+
+.v2-hero-price {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.v2-hero-price small {
+  display: block;
+  color: #e5cda4;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.v2-hero-price strong {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(30px, 3vw, 45px);
+  font-weight: 600;
+  color: #fffaf1;
+}
+
+.v2-hero-price span {
+  color: #dce3da;
+  font-size: 12px;
+}
+
+.v2-hero-location {
+  position: absolute;
+  right: 5%;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #14271fe8;
+  color: #fffaf1;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================
+   02 — FACILITIES
+========================================== */
+
+.v2-amenities {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-block: 25px;
+  background: linear-gradient(
+    120deg,
+    #e9dac3,
+    #fffaf1 55%,
+    #e5eadf
+  );
+}
+
+.v2-amenities .amenity {
+  min-width: 0;
+}
+
+.v2-amenities .amenity svg {
+  flex-shrink: 0;
+  color: #34483e;
+}
+
+/* ==========================================
+   03 — EDITORIAL RESIDENCE
+========================================== */
+
+.v2-residence {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  align-items: center;
+  width: var(--content-width);
+  margin-inline: auto;
+  gap: clamp(30px, 6vw, 100px);
+  padding-block: clamp(55px, 7vw, 110px);
+}
+
+.v2-residence-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  overflow: hidden;
+
+  box-shadow:
+    0 24px 60px rgba(48, 39, 27, 0.12);
+}
+
+.v2-residence-media img {
+  object-fit: cover;
+}
+
+.v2-photo-label {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: #14271f;
+  color: #fffaf1;
+  padding: 12px 15px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+.v2-residence-copy {
+  min-width: 0;
+}
+
+.v2-residence-copy h2 {
+  margin-block: 22px;
+}
+
+.v2-residence-copy h2 em {
+  color: #79603d;
+}
+
+.v2-residence-copy p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #46554c;
+  margin-block: 16px;
+  max-width: 540px;
+}
+
+.v2-residence-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block: 25px;
+  border-block: 1px solid #ad987b65;
+}
+
+.v2-residence-facts > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 18px;
+  font-size: 12px;
+  color: #34483e;
+}
+
+.v2-residence-facts svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   04 — GALLERY
+========================================== */
+
+.v2-home .signature-gallery {
+  padding-block: clamp(48px, 6vw, 90px);
+
+  background: linear-gradient(
+    135deg,
+    #e9dbc5,
+    #f7f1e7 50%,
+    #e3d8c6
+  );
+}
+
+.v2-home .signature-gallery-image {
+  box-shadow:
+    0 16px 40px rgba(49, 40, 29, 0.12);
+}
+
+.v2-home .signature-gallery-caption {
+  padding-bottom: 8px;
+}
+
+/* ==========================================
+   05 — BOOKING
+========================================== */
+
+.v2-booking-wrap {
+  background:
+    radial-gradient(
+      ellipse at 10% 10%,
+      #40594b,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #14271f,
+      #263d32
+    );
+}
+
+.v2-booking-wrap .premium-booking {
+  border-top: 0;
+  padding-block: clamp(48px, 6vw, 90px);
+}
+
+.v2-booking-wrap .premium-booking-intro,
+.v2-booking-wrap .premium-booking-intro h2 {
+  color: #fffaf1;
+}
+
+.v2-booking-wrap .premium-booking-intro h2 em {
+  color: #e5cda4;
+}
+
+.v2-booking-wrap .premium-booking-intro p {
+  color: #e2e7df;
+}
+
+.v2-booking-wrap .section-kicker,
+.v2-booking-wrap .booking-direct-call {
+  color: #e5cda4;
+}
+
+.v2-booking-wrap .premium-booking-form {
+  background: linear-gradient(
+    145deg,
+    #fffdf8,
+    #eee4d5
+  );
+
+  color: #17271f;
+  border-radius: 5px;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   06 — FAQ
+========================================== */
+
+.v2-faq {
+  padding-block: clamp(45px, 6vw, 85px);
+}
+
+.v2-faq h2 {
+  margin-block: 24px;
+}
+
+/* ==========================================
+   07 — PREMIUM FOOTER
+========================================== */
+
+.v2-footer.site-footer {
+  padding-block: 60px 28px;
+
+  background: linear-gradient(
+    135deg,
+    #14271f,
+    #101e18
+  );
+
+  color: #dce3da;
+  border-top: 1px solid #c8ad7d;
+}
+
+.v2-footer strong,
+.v2-footer .footer-brand-block strong {
+  color: #e5cda4;
+}
+
+.v2-footer-heading {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(38px, 4vw, 58px);
+  font-weight: 500;
+  line-height: 1.02;
+  color: #fffaf1;
+  margin-block: 18px;
+}
+
+.v2-footer-heading em {
+  color: #e5cda4;
+}
+
+.v2-footer a,
+.v2-footer a:visited {
+  color: #f0eadf;
+}
+
+.v2-footer a:hover,
+.v2-footer a:focus-visible {
+  color: #e5cda4;
+}
+
+.v2-footer .footer-bottom-line {
+  border-color: #ffffff25;
+  color: #dce3da;
+}
+
+.v2-privacy {
+  grid-column: 1 / -1;
+  border-top: 1px solid #ffffff25;
+  padding-top: 18px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.v2-privacy summary {
+  cursor: pointer;
+  color: #e5cda4;
+}
+
+.v2-privacy p {
+  max-width: 800px;
+  margin-top: 12px;
+}
+
+.v2-hero :focus-visible,
+.v2-booking-wrap :focus-visible,
+.v2-footer :focus-visible {
+  outline-color: #e5cda4;
+}
+
+.v2-booking-wrap .premium-booking-form :focus-visible {
+  outline-color: #6b5538;
+}
+
+/* ==========================================
+   08 — RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1100px) {
+  .v2-amenities {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+
+  .signature-hero.v2-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .v2-hero-photo {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .v2-hero-photo::after {
+    background: linear-gradient(
+      180deg,
+      transparent 72%,
+      #14271f
+    );
+  }
+
+  .v2-hero-content {
+    width: calc(100% - 40px);
+    padding-block: 25px 40px;
+  }
+
+  .v2-hero .signature-hero-copy {
+    width: 100%;
+  }
+
+  .v2-hero .signature-title {
+    font-size: clamp(40px, 10.5vw, 64px);
+    margin-block: 18px;
+  }
+
+  .v2-hero .signature-description {
+    font-size: 14px;
+  }
+
+  .v2-hero .signature-actions {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .v2-hero-location {
+    display: none;
+  }
+
+  .v2-amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 20px 16px;
+  }
+
+  .v2-amenities .amenity {
+    justify-content: flex-start;
+    min-height: 48px;
+    gap: 10px;
+  }
+
+  .v2-residence {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    padding-block: 40px;
+  }
+
+  .v2-residence-copy h2 {
+    margin-block: 16px;
+  }
+
+  .v2-residence-facts > div {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .v2-footer.site-footer {
+    padding-block: 35px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-hero *,
+  .v2-residence * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

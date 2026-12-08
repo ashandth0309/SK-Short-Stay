@@ -1,191 +1,67 @@
-import {
-  siteName,
-  siteDescription,
-  siteOrigin,
-} from "@/config/seo";
-
-import { siteConfig } from "@/config/site";
+import { property, photos, photoPath } from "./property";
+import { siteDescription, siteTitle } from "./seo";
 
 export type StructuredData = Record<string, unknown>;
-
-const context = "https://schema.org";
-
+const home = new URL("/", property.url).href;
+const ref = (id: string) => ({ "@id": `${home}#${id}` });
+const asset = (path: string) => new URL(path, home).href;
 const address = {
   "@type": "PostalAddress",
-  addressLocality: "Colombo 06",
+  streetAddress: "4 Canal Lane, Ground Floor, Wellawatte",
+  addressLocality: "Colombo",
   addressRegion: "Western Province",
+  postalCode: "00600",
   addressCountry: "LK",
 };
-
-function absoluteUrl(path: string): string | undefined {
-  if (!siteOrigin) return undefined;
-
-  return new URL(path, siteOrigin).toString();
-}
-
-/* ==========================================
-   BUSINESS AND WEBSITE IDENTITY
-========================================== */
-
-export function getHomeStructuredData(): StructuredData {
-  const organization: StructuredData = {
-    "@type": "Organization",
-
-    ...(siteOrigin
-      ? {
-          "@id": `${siteOrigin}/#organization`,
-          url: absoluteUrl("/"),
-        }
-      : {}),
-
-    name: siteName,
-    ...(siteOrigin
-  ? {
-      logo: absoluteUrl(
-        "/images/brand/sk-short-stays-logo.png"
-      ),
-    }
-  : {}),
-
-    description: siteDescription,
-
-    telephone: "+94777956449",
-
-    address,
-
-    areaServed: {
-      "@type": "City",
-      name: "Colombo",
-    },
-
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+94777956449",
-      contactType: "reservations",
-    },
-  };
-
-  const graph: StructuredData[] = [organization];
-
-  if (siteOrigin) {
-    graph.push({
-      "@type": "WebSite",
-      "@id": `${siteOrigin}/#website`,
-      url: absoluteUrl("/"),
-      name: siteName,
-      description: siteDescription,
-      inLanguage: "en-LK",
-
-      publisher: {
-        "@id": `${siteOrigin}/#organization`,
-      },
-    });
-  }
-
-  return {
-    "@context": context,
-    "@graph": graph,
-  };
-}
-
-/* ==========================================
-   PROPERTY AND ACCOMMODATION DETAILS
-========================================== */
-
-export function getAccommodationStructuredData():
-  StructuredData {
-
-  return {
-    "@context": context,
-    "@type": "Accommodation",
-
-    ...(siteOrigin
-      ? {
-          "@id": `${siteOrigin}/the-stay#residence`,
-          url: absoluteUrl("/the-stay"),
-        }
-      : {}),
-
-    name: "SK Short Stays Residence",
-
-    description:
-      `Furnished short-stay accommodation in Colombo 06, Sri Lanka. ` +
-      `Two bedrooms, including one air-conditioned bedroom, ` +
-      `one washroom, a furnished living area, kitchen facilities and Wi-Fi. ` +
-      `Advertised daily rate: LKR ${siteConfig.dailyRate}. ` +
-      `Final rates and availability are subject to confirmation.`,
-
-    address,
-
-    telephone: "+94777956449",
-
-    numberOfBedrooms: 2,
-
-    numberOfBathroomsTotal: 1,
-
-    amenityFeature: [
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Wi-Fi",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Kitchen",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "One air-conditioned bedroom",
-        value: true,
-      },
-      {
-        "@type": "LocationFeatureSpecification",
-        name: "Furnished living area",
-        value: true,
-      },
-    ],
-  };
-}
-
-/* ==========================================
-   BREADCRUMB NAVIGATION
-========================================== */
-
-const breadcrumbPaths: Record<string, string> = {
-  "The Residence": "/the-stay",
-  "Property Gallery": "/gallery",
-  "Discover Colombo": "/location",
-  "Reservations": "/contact",
-  "Privacy Policy": "/privacy",
+const residence: StructuredData = {
+  "@type": "Accommodation",
+  ...ref("residence"),
+  name: property.name,
+  url: home,
+  description: siteDescription,
+  address,
+  image: photos.map(photo => asset(photoPath(photo))),
+  numberOfBedrooms: 2,
+  numberOfBathroomsTotal: 1,
+  floorSize: { "@type": "QuantitativeValue", value: property.area, unitCode: "MTK" },
+  occupancy: { "@type": "QuantitativeValue", maxValue: property.maxGuests, unitText: "guests" },
+  amenityFeature: [
+    "Private kitchen", "Refrigerator", "Electric kettle", "Dishwasher", "Washing machine",
+    "Private bathroom", "Bath", "Shower", "Flat-screen TV", "Private entrance",
+    "Air conditioning in main bedroom only", "Ground-floor unit", "Dining area", "Iron", "Clothes rack",
+  ].map(name => ({ "@type": "LocationFeatureSpecification", name, value: true })),
+  subjectOf: { "@type": "WebPage", url: property.bookingComUrl, name: "SK Short Stays on Booking.com" },
 };
 
-export function getBreadcrumbStructuredData(
-  pageName: string
-): StructuredData | null {
-  const path = breadcrumbPaths[pageName];
-
-  if (!path || !siteOrigin) {
-    return null;
-  }
-
+export function getHomeStructuredData(): StructuredData {
   return {
-    "@context": context,
-    "@type": "BreadcrumbList",
-
-    itemListElement: [
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: absoluteUrl("/"),
+        "@type": "Organization", ...ref("organization"), name: property.name, url: home,
+        description: siteDescription, logo: asset("/sk-property/logo.webp"),
+        address, telephone: property.phone,
+        contactPoint: { "@type": "ContactPoint", telephone: property.phone, contactType: "reservations", availableLanguage: "English" },
       },
       {
-        "@type": "ListItem",
-        position: 2,
-        name: pageName,
-        item: absoluteUrl(path),
+        "@type": "WebSite", ...ref("website"), name: property.name, url: home,
+        inLanguage: "en-LK", publisher: ref("organization"),
       },
+      {
+        "@type": "WebPage", ...ref("webpage"), name: siteTitle, url: home,
+        description: siteDescription, inLanguage: "en-LK", isPartOf: ref("website"),
+        mainEntity: ref("residence"), primaryImageOfPage: { "@type": "ImageObject", url: asset(photoPath(photos[0])) },
+      },
+      residence,
     ],
   };
+}
+
+// Keep the old exported helpers compatible with unused legacy components.
+export function getAccommodationStructuredData(): StructuredData {
+  return { "@context": "https://schema.org", ...residence };
+}
+export function getBreadcrumbStructuredData(_pageName: string): StructuredData | null {
+  void _pageName;
+  return null;
 }

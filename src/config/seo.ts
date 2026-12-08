@@ -1,38 +1,11 @@
 import type { Metadata } from "next";
+import { property, indexingEnabled as propertyIndexing, photos, photoPath } from "./property";
 
-export const siteName = "SK Short Stays";
-
-export const siteTitle =
-  "SK Short Stays | Furnished Short Stay in Colombo 06";
-
-export const siteDescription =
-  "Discover a welcoming furnished short-stay home in Colombo 06, Sri Lanka. Two bedrooms, Wi-Fi, kitchen facilities and direct booking enquiries from LKR 12,000 per day.";
-
-function getSiteOrigin(): string | undefined {
-  const configuredUrl = process.env.SITE_URL?.trim();
-
-  if (!configuredUrl) return undefined;
-
-  try {
-    const url = new URL(configuredUrl);
-
-    if (url.protocol !== "https:") {
-      return undefined;
-    }
-
-    return url.origin;
-  } catch {
-    return undefined;
-  }
-}
-
-export const siteOrigin = getSiteOrigin();
-
-export const indexingEnabled =
-  process.env.NODE_ENV === "production" &&
-  process.env.SEO_INDEXING === "true" &&
-  Boolean(siteOrigin);
-
+export const siteName = property.name;
+export const siteTitle = property.title;
+export const siteDescription = property.description;
+export const siteOrigin = property.url;
+export const indexingEnabled = propertyIndexing;
 export const defaultRobots: Metadata["robots"] = {
   index: indexingEnabled,
   follow: indexingEnabled,
@@ -52,68 +25,25 @@ interface PageSEO {
   image?: string;
 }
 
-export function createPageMetadata({
-  title,
-  description,
-  path,
-  image = "/images/brand/sk-short-stays-social.jpg",
-}: PageSEO): Metadata {
-  const canonical = siteOrigin
-    ? new URL(path, siteOrigin).toString()
-    : undefined;
-
-  const imageUrl = siteOrigin
-    ? new URL(image, siteOrigin).toString()
-    : undefined;
-
+// Only the homepage is canonical in the single-page release.
+export function createPageMetadata({ title, description, image }: PageSEO): Metadata {
+  const hero = photos.find(p => p.id === "living-room") ?? photos[0];
+  const canonical = new URL("/", siteOrigin).href;
+  const imageUrl = new URL(image ?? photoPath(hero), siteOrigin).href;
   return {
-    title: {
-      absolute: title,
-    },
-
+    metadataBase: new URL(siteOrigin),
+    title: { absolute: title },
     description,
-
+    applicationName: siteName,
+    alternates: { canonical },
     robots: defaultRobots,
-
-    ...(canonical
-      ? {
-          alternates: {
-            canonical,
-          },
-        }
-      : {}),
-
+    formatDetection: { telephone: false },
     openGraph: {
-      type: "website",
-      siteName,
-      title,
-      description,
-      locale: "en_LK",
-
-      ...(canonical
-        ? { url: canonical }
-        : {}),
-
-      ...(imageUrl
-        ? {
-            images: [
-              {
-                url: imageUrl,
-                alt: "SK Short Stays furnished accommodation in Colombo",
-              },
-            ],
-          }
-        : {}),
+      type: "website", siteName, title, description, url: canonical, locale: "en_LK",
+      images: [{ url: imageUrl, alt: hero.alt, ...(!image ? { width: hero.width, height: hero.height } : {}) }],
     },
-
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-
-      ...(imageUrl
-        ? { images: [imageUrl] }
-        : {}),
-    },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: imageUrl, alt: hero.alt }] },
   };
 }
+
+export const homeMetadata = createPageMetadata({ title: siteTitle, description: siteDescription, path: "/" });

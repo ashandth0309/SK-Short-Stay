@@ -1,199 +1,43 @@
-# SK Short Stays
+# SK Short Stays — editorial single-page release
 
-### Premium Hospitality Website · Colombo, Sri Lanka
+Official website source for a furnished holiday home in Wellawatte, Colombo 06. Static Next.js export, no on-site payments, no booking database, two independent enquiry channels. The direct rate is an estimate; Booking.com controls its own rates and conditions.
 
-A modern, responsive hospitality website designed for SK Short Stays, featuring an editorial visual experience, cinematic interactions, property exploration and direct WhatsApp reservation enquiries.
+## Local development
 
-## Project Overview
+Install the existing dependencies and local Fontsource packages (if missing):
 
-SK Short Stays provides visitors with a convenient way to explore a furnished short-stay residence in Colombo 06, review its facilities, calculate estimated accommodation costs and contact the property directly.
-
-## Key Features
-
-- Premium responsive hospitality interface
-- Cinematic typography and image reveal animations
-- Lenis smooth scrolling
-- Scroll-driven image parallax on supported browsers
-- Interactive property gallery with fullscreen lightbox
-- Keyboard-accessible gallery navigation
-- Date-based accommodation price estimation
-- Booking date and guest-count validation
-- Direct WhatsApp reservation enquiries
-- Mobile sticky booking interface
-- Search engine metadata and structured data
-- Environment-based deployment configuration
-- Baseline HTTP security headers
-- Reduced-motion accessibility support
-
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Next.js 16.5.0 | Application framework |
-| React | Component architecture |
-| TypeScript | Type-safe development |
-| Tailwind CSS | Styling |
-| CSS animations | Cinematic interactions |
-| Lenis | Smooth scrolling |
-| Lucide React | Iconography |
-| Sharp | Image optimization |
-| Playwright | End-to-end automated testing |
-| ESLint | Static code quality analysis |
-| Git | Version control |
-
-## Website Architecture
-
-The application contains six dedicated pages.
-
-| Route | Purpose |
-|---|---|
-| `/` | Homepage |
-| `/the-stay` | Residence and facilities |
-| `/gallery` | Property photographs |
-| `/location` | Location information |
-| `/contact` | Reservation enquiries |
-| `/privacy` | Privacy policy |
-
-The application uses prerendered static pages, reusable components and centralized property configuration.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 22 or compatible supported version
-- npm
-- Git
-
-### Installation
-
-```bash
-npm ci
-```
-
-Create a `.env.local` file using `.env.example` as a reference.
-
-### Development
-
-```bash
+```cmd
+npm install @fontsource-variable/manrope @fontsource-variable/cormorant-garamond
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+## Preview QA (not indexable)
 
-### Production
-
-```bash
+```cmd
+set SITE_URL=https://skshortstays.lk
+set SEO_INDEXING=false
+npx tsc --noEmit
+npx eslint src public/sk-interactions.js scripts tests playwright.config.ts next.config.ts
 npm run build
-npm run start
-```
-
-## Environment Configuration
-
-| Variable | Purpose |
-|---|---|
-| `SITE_URL` | Official HTTPS website origin |
-| `SEO_INDEXING` | Enables or disables search engine indexing |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Optional WhatsApp number override |
-
-Search engine indexing remains disabled during development and client review.
-
-Public environment variables are included in the browser application and must not contain confidential credentials.
-
-Rebuild the application after changing environment variables.
-
-## Quality Assurance
-
-The project includes 33 automated test cases executed across five browser configurations.
-
-| Browser configuration | Result |
-|---|---|
-| Desktop Chromium | 33/33 passed |
-| Mobile Chromium | 33/33 passed |
-| Desktop Firefox | 33/33 passed |
-| Desktop WebKit | 33/33 passed |
-| Mobile WebKit | 33/33 passed |
-| **Total** | **165/165 passed** |
-
-### Test Coverage
-
-- Page availability and navigation
-- Gallery functionality and keyboard controls
-- Booking calculations and validation
-- WhatsApp enquiry URL and message generation
-- SEO metadata and structured data
-- Security response headers
-- Homepage runtime stability
-- Responsive layouts from 320px to 2560px
-- Reduced-motion support
-
-### Running Tests
-
-```bash
 npx playwright install chromium firefox webkit
-npm run build
-npm run test:e2e
+npx playwright test
 ```
 
-### Viewing Test Reports
+Run `node scripts/serve-static.mjs` separately for manual viewing of the real static build at http://127.0.0.1:3100. Stop it before Playwright starts its own server. Do not use `next start` with static export. The local server does not emulate Cloudflare headers or redirects; verify those in a hosted preview.
 
-```bash
-npm run test:report
-```
+## Release
 
-## Performance Benchmarks
+1. Review docs/property-facts.md with the owner; confirm all published facts, photos, phone numbers and direct-stay policies.
+2. Review mobile and desktop screenshots with installed fonts and run Lighthouse. Confirm the clean Booking.com link manually. Never send test bookings or WhatsApp messages in automated QA.
+3. Only after approval, rebuild with `set SITE_URL=https://skshortstays.lk` and `set SEO_INDEXING=true` (in CMD). Run `npm run build` and verify `out/index.html` has the canonical apex domain and index/follow directives, and `out/sitemap.xml` contains the homepage only. Run the QA suite against this exact artifact.
+4. Upload **out/** only to a Cloudflare Workers Static Assets project or Pages Direct Upload project. Do not upload the source ZIP. Keep public preview hosts noindexed or protected; host-level rules should not block the official production hostname. Set up the official custom domain, HTTPS, and www-to-apex redirect. Preserve existing mail/DNS records.
+5. Verify HTTP 200 for the apex, `_headers` on the live response, old route redirects (including fragments), real mobile browsers, external links and absence of production noindex. Submit sitemap and request homepage indexing using Google Search Console. No ranking guarantee.
+6. Review Git diff and scan for any private test numbers or secrets before commit. Confirm `git remote -v` and `git fetch personal`. Push only approved changes to the personal fork using normal fast-forward update, not `origin` or force push.
 
-Local production Lighthouse audit recorded on December 5, 2026.
+Cloudflare documentation: https://developers.cloudflare.com/workers/static-assets/ ; https://developers.cloudflare.com/pages/get-started/direct-upload/ ; https://developers.cloudflare.com/pages/configuration/redirects/ ; https://developers.cloudflare.com/pages/configuration/headers/ . Next.js export: https://nextjs.org/docs/app/guides/static-exports .
 
-| Category | Desktop | Mobile |
-|---|---:|---:|
-| Performance | 100 | 95 |
-| Accessibility | 100 | 100 |
-| Best Practices | 100 | 100 |
-| SEO — Demo mode | 66 | 66 |
+## Implementation and limitations
 
-The SEO score reflects intentionally disabled search engine indexing during pre-launch review.
+`src/config/property.ts` is the new public content and photo registry. `src/app/page.tsx` is the main editorial page. `src/app/globals.css` is the only active design sheet. `public/sk-interactions.js` progressively enhances the server-rendered document; the direct form is disabled until the handler is ready and direct phone/WhatsApp fallback links remain available. Old source components may remain in the repository for rollback but are not used. Historical routes are moved outside the source tree by the installer, with Cloudflare redirects in `public/_redirects`.
 
-These are local laboratory measurements, not guaranteed production scores or formal accessibility certification.
-
-## Security
-
-The application implements baseline security response headers, including:
-
-- X-Content-Type-Options
-- X-Frame-Options
-- Referrer-Policy
-- Permissions-Policy
-
-Environment configuration, generated build files, dependencies and automated test reports are excluded from version control.
-
-## Reservation Workflow
-
-Visitors select arrival and departure dates, specify the number of guests and optionally provide special requests.
-
-The application calculates an estimated accommodation cost and prepares a WhatsApp enquiry.
-
-Reservations, availability, final pricing and guest capacity are confirmed directly by the property. The application does not process payments or automatically confirm reservations.
-
-## Production Release Checklist
-
-- Confirm property information and photographic accuracy.
-- Obtain client approval for enhanced photographs.
-- Configure official contact information.
-- Configure the production HTTPS domain.
-- Enable indexing after client approval.
-- Validate canonical URLs and structured data.
-- Submit the production sitemap.
-- Complete real-device and live website testing.
-- Verify production security configuration.
-
-## Project Status
-
-Core implementation, automated cross-browser testing and local performance optimization are complete.
-
-Client approval and production deployment are pending.
-
-## Ownership
-
-Developed collaboratively for SK Short Stays.
-
-Property photographs, branding and business information remain subject to their respective ownership and usage rights.
+The offline browser preview used for QA is not an actual Next.js export. See docs/design-review.md for the actual checks performed and outstanding local checks. Do not claim production readiness until all release gates pass.

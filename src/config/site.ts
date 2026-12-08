@@ -27,11 +27,11 @@ whatsapp:
 },
 
   navigation: [
-  { label: "Home", href: "/" },
-  { label: "The Residence", href: "/the-stay" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Location", href: "/location" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/#home" },
+  { label: "The Residence", href: "/#the-stay" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Location", href: "/#location" },
+  { label: "Contact", href: "/#contact" },
 ],
 
   showcase: {
