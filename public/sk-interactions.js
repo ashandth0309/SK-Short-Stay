@@ -135,9 +135,10 @@
   /* SK-GALLERY-CINEMA-END */
   const form = document.getElementById("enquiry-form");
   if (form instanceof HTMLFormElement) {
-    const checkIn = form.elements.namedItem("checkIn"), checkOut = form.elements.namedItem("checkOut"), guests = form.elements.namedItem("guests"), message = form.elements.namedItem("message"), mattress = form.elements.namedItem("mattress");
-    const price = Number(form.dataset.rate), maxGuests=Number(form.dataset.maxGuests), phone=form.dataset.whatsapp;
-    const estimate = document.getElementById("estimate-price"), duration=document.getElementById("estimate-nights"), error=document.getElementById("booking-error"), mattressRow=form.querySelector(".mattress-request");
+    const checkIn = form.elements.namedItem("checkIn"), checkOut = form.elements.namedItem("checkOut"), guests = form.elements.namedItem("guests"), message = form.elements.namedItem("message"), mattress = form.elements.namedItem("mattress"), largerGroup = form.elements.namedItem("largerGroup");
+    const price = Number(form.dataset.rate), standardGuests=Number(form.dataset.standardGuests), mattressFrom=Number(form.dataset.mattressFrom), phone=form.dataset.whatsapp;
+    const estimate = document.getElementById("estimate-price"), duration=document.getElementById("estimate-nights"), error=document.getElementById("booking-error"), mattressRow=form.querySelector(".mattress-request"), largerRow=document.getElementById("larger-group");
+    const guestCount = () => guests.value === "more" ? Number(largerGroup.value) : Number(guests.value);
     const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone:"Asia/Colombo",year:"numeric",month:"2-digit",day:"2-digit" }).format(new Date());
     const nights = () => checkIn.value && checkOut.value ? (Date.parse(checkOut.value)-Date.parse(checkIn.value))/86400000 : 0;
     const money = value => new Intl.NumberFormat("en-LK").format(value);
@@ -147,20 +148,27 @@
       const n=nights();const valid=Number.isFinite(n)&&n>0&&checkIn.value>=today();
       estimate.textContent=valid?`LKR ${money(n*price)}`:"—";
       duration.textContent=valid?`${n} ${n===1?"night":"nights"}`:"Select your travel dates";
-      mattressRow.hidden=Number(guests.value)!==maxGuests;
+      const larger = guests.value === "more";
+      largerRow.hidden = !larger;
+      largerRow.style.display = larger ? "" : "none";
+      largerGroup.disabled = !larger;
+      largerGroup.required = larger;
+      if (!larger) largerGroup.value = "";
+      mattressRow.hidden = !(larger || guestCount() >= mattressFrom);
       if(mattressRow.hidden)mattress.checked=false;
       error.hidden=true;
     };
     form.addEventListener("input",update);form.addEventListener("change",update);update();
     form.querySelector("button[type=submit]").disabled=false;
     form.addEventListener("submit", e => {
-      e.preventDefault();update();const n=nights(),g=Number(guests.value);
+      e.preventDefault();update();const n=nights(),g=guestCount();
       if(!checkIn.value||!checkOut.value){fail("Please select your arrival and departure dates.");return;}
       if(checkIn.value<today()){fail("Please select an arrival date from today onwards.");return;}
       if(!Number.isFinite(n)||n<=0||!Number.isInteger(n)){fail("Check-out must be after your check-in date.");return;}
-      if(!Number.isInteger(g)||g<1||g>maxGuests){fail(`Please select between 1 and ${maxGuests} guests.`);return;}
-      const lines=["Hello SK Short Stays!", "I would like to enquire about your Colombo 06 residence.",`Check-in: ${checkIn.value}`,`Check-out: ${checkOut.value}`,`Duration: ${n} night(s)`,`Guests: ${g}`,`Estimated accommodation cost: LKR ${money(n*price)}`];
-      if(g===maxGuests) lines.push(mattress.checked?"Additional floor mattress requested.":"Please confirm sleeping arrangements for four guests.");
+      if(!Number.isSafeInteger(g)||g<1||(guests.value==="more" ? g<=standardGuests : g>standardGuests)){fail(guests.value==="more" ? `Please enter the exact number of guests (at least ${standardGuests+1}).` : "Please select a valid number of guests.");return;}
+      const lines=["Hello SK Short Stays!", "I would like to enquire about your Colombo 06 residence.",`Check-in: ${checkIn.value}`,`Check-out: ${checkOut.value}`,`Duration: ${n} night(s)`,`Guests: ${g}`,`Estimated base accommodation cost: LKR ${money(n*price)} (subject to host confirmation)`];
+      if(mattress.checked) lines.push("Additional floor mattress requested.");
+      if(g>=mattressFrom) lines.push("Please confirm sleeping arrangements and guest capacity for this group.");
       if(message.value.trim())lines.push(`Additional message: ${message.value.trim()}`);
       lines.push("Please confirm availability, final pricing and guest arrangements. Thank you!");
       window.location.assign(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`);
@@ -176,6 +184,8 @@
   if (!window.IntersectionObserver || !Element.prototype.animate || document.documentElement.dataset.skMotion === 'true') return;
   document.documentElement.dataset.skMotion = 'true';
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  // SK-MOBILE-MOTION-V1 — native touch scroll, lightweight one-shot text reveals.
+  const touchLayout = matchMedia('(pointer: coarse), (max-width: 760px)');
   // Animate independent text blocks, not layout containers, photos, buttons or forms.
   // The approved hero opening and hover zoom remain controlled by existing CSS.
   const selectors = [
@@ -227,11 +237,16 @@
       const top = entry.boundingClientRect.top;
       // Use the observer's geometry snapshot instead of requesting fresh layout.
       // Never reanimate already visible content after a rapid jump or restore.
-      if (preference.matches || top < height - 72 || target.contains(document.activeElement)) continue;
+      const mobile = touchLayout.matches;
+      const h = height;
+      // Touch flings can cross the old 72px entry band before the observer fires.
+      // Never animate content already well inside the viewport or under keyboard focus.
+      const entryLimit = mobile ? h * .55 : h - 72;
+      if (preference.matches || top < entryLimit || target.contains(document.activeElement) || (mobile && running.size >= 4)) continue;
       const animation = target.animate([
-        {transform: 'translateY(14px)', opacity: 0.86},
+        {transform: mobile ? 'translateY(8px)' : 'translateY(14px)', opacity: mobile ? 0.90 : 0.86},
         {transform: 'translateY(0)', opacity: 1}
-      ], {duration: 780, delay: Math.min(order++ * 45, 135), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'});
+      ], {duration: mobile ? 400 : 780, delay: mobile ? Math.min(order++ * 25, 75) : Math.min(order++ * 45, 135), easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards'});
       running.set(target, animation);
       const release = () => { if (running.get(target) === animation) running.delete(target); };
       animation.addEventListener('finish', release, {once: true});

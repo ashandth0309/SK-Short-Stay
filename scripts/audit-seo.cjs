@@ -33,7 +33,7 @@ try {
 );
   check('One H1',([...html.matchAll(/<h1(?:\s|>)/gi)]).length===1);
   check('Brand and location in title',/<title>[^<]*SK Short Stays[^<]*Wellawatte[^<]*Colombo 06[^<]*<\/title>/i.test(html));
-  check('Accurate meta description',contents('description').length===1&&/two-bedroom/i.test(contents('description')[0])&&!/wi-fi/i.test(contents('description')[0]));
+  check('Accurate meta description',contents('description').length===1&&/two-bedroom/i.test(contents('description')[0])&&!/wi-fi|up to (?:4|four) guests/i.test(contents('description')[0]));
   for(const name of ['robots','googlebot']) {const tags=contents(name);check(`${name} ${production?'indexable':'noindex'}`,tags.length===1 && (production ? !/\bnoindex\b/i.test(tags[0])&&/\bindex\b/i.test(tags[0]) : /\bnoindex\b/i.test(tags[0])));}
   check('Open Graph image exists',contents('og:image').some(assetExists));
   check('Social preview image exists',contents('twitter:image').some(assetExists));
@@ -42,7 +42,7 @@ try {
   const graph=data['@graph']??[];
   const accommodation=graph.find(n=>n['@type']==='Accommodation');
   check('One JSON-LD graph with website, organization, page and accommodation',scripts.length===1&&['WebSite','Organization','WebPage','Accommodation'].every(type=>graph.filter(n=>n['@type']===type).length===1));
-  check('Property facts accurate',accommodation?.floorSize?.value===107&&accommodation?.occupancy?.maxValue===4&&accommodation?.numberOfBedrooms===2&&accommodation?.numberOfBathroomsTotal===1&&accommodation?.address?.postalCode==='00600');
+  check('Property facts accurate',accommodation?.floorSize?.value===107&&accommodation?.occupancy===undefined&&accommodation?.numberOfBedrooms===2&&accommodation?.numberOfBathroomsTotal===1&&accommodation?.address?.postalCode==='00600');
   check('Schema images exist',accommodation?.image?.length===7&&accommodation.image.every(assetExists));
   check('No unsupported schema Wi-Fi, reviews or obsolete route URLs',!/(wi-fi|aggregateRating|"review"|\/the-stay)/i.test(JSON.stringify(data)));
   const imgs=[...html.matchAll(/<img\b[^>]*>/gi)].map(m=>attrs(m[0]));

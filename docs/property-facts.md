@@ -11,3 +11,9 @@ Source: full English Booking.com listing text supplied by the user on December 8
 - All named surroundings and listing-reported distances are preserved in the grouped local guide. No independently verified routes, walking times or opening hours. Some attraction names may overlap.
 - Existing direct rate LKR 12,000/day, official WhatsApp and telephone numbers are prior project facts, not Booking.com prices. No online checkout on our website.
 - Verify all claims, photographs and direct terms before publishing. No rating/review score is claimed.
+
+## Direct enquiry policy update — 8 December 2026
+
+- User confirmed direct guest numbers are flexible, including larger groups and small birthday/family celebrations by prior agreement. No parties involving alcohol. No smoking and no pets remain unchanged. Guest capacity, overnight arrangements, visitor numbers, event suitability and final rates require host confirmation.
+- Direct enquiries can specify 1–10 or an exact larger count; these are enquiry inputs, not guaranteed occupancy. No fixed occupancy is emitted in JSON-LD. The base estimate remains LKR 12,000/day, subject to confirmation.
+- Earlier Booking.com listing facts above are retained as historical platform information. Its published occupancy and event policies have not been changed or independently reverified by this installer. Online reservations follow the platform conditions.

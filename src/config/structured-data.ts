@@ -24,7 +24,7 @@ const residence: StructuredData = {
   numberOfBedrooms: 2,
   numberOfBathroomsTotal: 1,
   floorSize: { "@type": "QuantitativeValue", value: property.area, unitCode: "MTK" },
-  occupancy: { "@type": "QuantitativeValue", maxValue: property.maxGuests, unitText: "guests" },
+  // No fixed occupancy is published for direct enquiries; do not invent a schema limit.
   amenityFeature: [
     "Private kitchen", "Refrigerator", "Electric kettle", "Dishwasher", "Washing machine",
     "Private bathroom", "Bath", "Shower", "Flat-screen TV", "Private entrance",
